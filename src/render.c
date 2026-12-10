@@ -386,6 +386,27 @@ static void draw_coverage_polygon(AppState *app)
     if (nv > 0) SDL_RenderGeometry(app->renderer, NULL, verts, nv, NULL, 0);
 }
 
+/* CTR button: recentre on the INI centre and zoom out just far enough to show
+   the whole max-range circle, but never zoom in past the INI zoom level. */
+void render_center_view(AppState *app)
+{
+    ProjectionState *p = &app->proj;
+    projection_reset(p);
+    if (app->max_range_km <= 0.0) return;
+
+    double ref_lat, ref_lon;
+    max_range_ref(app, &ref_lat, &ref_lon);
+    double needed_km = app->max_range_km
+                     + dist_km(p->init_lat, p->init_lon, ref_lat, ref_lon);
+
+    double half_px = 0.5 * (double)(p->screen_w < p->screen_h ? p->screen_w : p->screen_h) * 0.95;
+    double px_per_scale = km_to_px_at(p, needed_km, p->init_lat) / p->scale;
+    if (px_per_scale <= 0.0) return;
+
+    double fit_scale = half_px / px_per_scale;
+    if (fit_scale < p->init_scale) p->scale = fit_scale;
+}
+
 void render_reset_coverage(AppState *app)
 {
     app->max_range_km = 0.0;

@@ -197,11 +197,14 @@ brew install cmake
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j8
 
-# start the fake aircraft feed and open an 800x480 window
-scripts/run-desktop.sh
+# open an 800x480 window showing live data from your ADS-B server
+ADSB_HOST=192.168.1.50 scripts/run-desktop.sh      # or: scripts/run-desktop.sh --host 192.168.1.50:8080
+
+# or use the synthetic aircraft feed (no radio or server needed)
+scripts/run-desktop.sh --fake
 ```
 
-`scripts/run-desktop.sh` writes `build/adsb-radar-desktop.ini` (a copy of `adsb-radar.ini` set to windowed 800x480, no KMS driver, reading a fake feed), starts `tools/fake_aircraft.py`, and runs the radar from the repo root. The fake feed has 9 aircraft flying straight lines around the configured map centre, at real speed (a 450 kt aircraft crosses the default view in about 10 minutes; use `--speedup 4` to build trails faster). Aircraft leave the view and re-enter on the other side, so about 8 are on screen at any time. Add `--emergency` for a blinking `7700` aircraft; see `python3 tools/fake_aircraft.py --help` for more options.
+`scripts/run-desktop.sh` writes `build/adsb-radar-desktop.ini` (a copy of `adsb-radar.ini` set to windowed 800x480, no KMS driver) and runs the radar from the repo root. By default it polls `http://HOST:PORT/data/aircraft.json` (port 8080 unless given via `--host HOST:PORT` or `ADSB_PORT`). With `--fake` it starts `tools/fake_aircraft.py` instead and passes any further options to it. The fake feed has 9 aircraft flying straight lines around the configured map centre, at real speed (a 450 kt aircraft crosses the default view in about 10 minutes; use `--speedup 4` to build trails faster). Aircraft leave the view and re-enter on the other side, so about 8 are on screen at any time. Add `--emergency` for a blinking `7700` aircraft; see `python3 tools/fake_aircraft.py --help` for more options.
 
 To take a screenshot on macOS, press `Cmd+Shift+4`, then `Space`, then click the window. Press `Q` or `Esc` to quit.
 

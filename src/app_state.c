@@ -71,8 +71,11 @@ static bool init_sdl(AppState *app)
         return false;
     }
 
-    /* This is a touch-first display; don't leave an idle mouse pointer in view. */
-    SDL_HideCursor();
+    /* Touch-first displays hide the idle mouse pointer unless show_cursor is set. */
+    if (cfg->show_cursor)
+        SDL_ShowCursor();
+    else
+        SDL_HideCursor();
 
     /* Try best available renderer */
     app->renderer = SDL_CreateRenderer(app->window, NULL);

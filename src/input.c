@@ -132,7 +132,7 @@ static bool check_buttons(AppState *app, float x, float y,
 
     SDL_FRect home;
     render_home_button_rect(sw, sh, &home);
-    if (point_in_rect(x, y, &home)) { projection_reset(&app->proj); *projection_changed = true; return true; }
+    if (point_in_rect(x, y, &home)) { render_center_view(app); *projection_changed = true; return true; }
 
     if (app->config.gps_enabled) {
         SDL_FRect gps_r;
