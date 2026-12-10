@@ -49,6 +49,7 @@ typedef struct {
     int   screen_width;
     int   screen_height;
     bool  fullscreen;
+    bool  show_cursor;
     int   kmsdrm_device_index;
     char  video_driver[32];   /* empty = SDL auto-detect; "kmsdrm", "x11", etc. */
     bool  show_buttons;       /* show on-screen zoom/centre buttons */

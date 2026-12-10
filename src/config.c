@@ -31,6 +31,7 @@ void config_defaults(Config *cfg)
     cfg->screen_width  = 0;
     cfg->screen_height = 0;
     cfg->fullscreen    = true;
+    cfg->show_cursor   = false;
     cfg->kmsdrm_device_index = 0;
     cfg->show_buttons        = true;
     cfg->show_exit_button    = false;
@@ -274,6 +275,8 @@ static void parse_ini(Config *cfg, FILE *f, LegacyMap *legacy)
             cfg->fullscreen = (strcmp(val, "true") == 0 || strcmp(val, "1") == 0);
         else if (MATCH("display", "kmsdrm_device"))
             cfg->kmsdrm_device_index = atoi(val);
+        else if (MATCH("display", "show_cursor"))
+            cfg->show_cursor = (strcmp(val, "true") == 0 || strcmp(val, "1") == 0);
         else if (MATCH("display", "video_driver"))
             strncpy(cfg->video_driver, val, sizeof(cfg->video_driver) - 1);
         else if (MATCH("display", "show_buttons"))

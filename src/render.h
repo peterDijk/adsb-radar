@@ -27,4 +27,5 @@ void render_clock_occupied_rect(struct AppState *app, SDL_FRect *out);
 void render_exit_button_rect(int screen_w, int screen_h, SDL_FRect *out);
 void render_bottom_button_rect(int slot, int screen_h, bool exit_shown, SDL_FRect *out);
 void render_reset_coverage(struct AppState *app);
+void render_center_view(struct AppState *app);
 void render_night_button_rect(int screen_w, int screen_h, bool exit_shown, SDL_FRect *out);
